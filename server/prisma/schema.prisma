@@ -1,0 +1,207 @@
+generator client {
+ provider = "prisma-client-js"
+}
+
+datasource db {
+ provider = "postgresql"
+ url      = env("DATABASE_URL")
+}
+
+enum WorkspaceRole {
+ OWNER
+ EDITOR
+ VIEWER
+}
+
+enum MessageRole {
+ USER
+ ASSISTANT
+ SYSTEM
+}
+
+enum ToolStatus {
+ QUEUE
+ RUNNING
+ COMPLETE
+ ERROR
+ WAITING_APPROVAL
+}
+
+model User {
+ id String @id @default(cuid())
+ name String
+ email String @unique
+ passwordHash String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ workspaces WorkspaceMember[]
+ auditLogs AuditLog[]
+ apiKeys ApiKey[]
+}
+
+model Workspace {
+ id String @id @default(cuid())
+ name String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ members WorkspaceMember[]
+ projects Project[]
+ apiKeys ApiKey[]
+ webhooks Webhook[]
+ auditLogs AuditLog[]
+}
+
+model WorkspaceMember {
+ id String @id @default(cuid())
+ role WorkspaceRole
+ userId String
+ workspaceId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ @@unique([userId,workspaceId])
+}
+
+model Project {
+ id String @id @default(cuid())
+ name String
+ instructions String @default("")
+ workspaceId String
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ pinnedFiles PinnedFile[]
+ conversations Conversation[]
+ threads Thread[]
+ memories Memory[]
+ libraryItems LibraryItem[]
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+
+model PinnedFile {
+ id String @id @default(cuid())
+ name String
+ mimeType String
+ storageKey String
+ sizeBytes Int
+ projectId String
+ project Project @relation(fields:[projectId],references:[id],onDelete:Cascade)
+ chunks DocumentChunk[]
+ createdAt DateTime @default(now())
+}
+
+model DocumentChunk {
+ id String @id @default(cuid())
+ fileId String
+ file PinnedFile @relation(fields:[fileId],references:[id],onDelete:Cascade)
+ content String
+ embedding Unsupported("vector(1536)")
+ page Int?
+ sheet String?
+ row Int?
+ startOffset Int
+ endOffset Int
+ @@index([fileId])
+}
+
+model Conversation {
+ id String @id @default(cuid())
+ title String
+ projectId String?
+ project Project? @relation(fields:[projectId],references:[id],onDelete:SetNull)
+ messages Message[]
+ branches MessageBranch[]
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+
+model Thread {
+ id String @id @default(cuid())
+ title String
+ projectId String
+ project Project @relation(fields:[projectId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now())
+}
+
+model Message {
+ id String @id @default(cuid())
+ conversationId String
+ conversation Conversation @relation(fields:[conversationId],references:[id],onDelete:Cascade)
+ role MessageRole
+ content String
+ parentMessageId String?
+ branchId String?
+ branch MessageBranch? @relation(fields:[branchId],references:[id],onDelete:SetNull)
+ traceId String?
+ model String?
+ inputTokens Int @default(0)
+ outputTokens Int @default(0)
+ latencyMs Int @default(0)
+ createdAt DateTime @default(now())
+}
+
+model MessageBranch {
+ id String @id @default(cuid())
+ conversationId String
+ conversation Conversation @relation(fields:[conversationId],references:[id],onDelete:Cascade)
+ name String
+ parentMessageId String
+ messages Message[]
+ createdAt DateTime @default(now())
+}
+
+model Memory {
+ id String @id @default(cuid())
+ label String
+ value String
+ enabled Boolean @default(true)
+ projectId String?
+ project Project? @relation(fields:[projectId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+
+model LibraryItem {
+ id String @id @default(cuid())
+ title String
+ content String
+ tag String
+ type String
+ projectId String?
+ project Project? @relation(fields:[projectId],references:[id],onDelete:SetNull)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+
+model ApiKey {
+ id String @id @default(cuid())
+ name String
+ encryptedKey String
+ keyPrefix String
+ workspaceId String
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ ownerId String
+ owner User @relation(fields:[ownerId],references:[id],onDelete:Cascade)
+ revokedAt DateTime?
+ createdAt DateTime @default(now())
+}
+
+model Webhook {
+ id String @id @default(cuid())
+ url String
+ secretEncrypted String
+ enabled Boolean @default(true)
+ workspaceId String
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now())
+}
+
+model AuditLog {
+ id String @id @default(cuid())
+ action String
+ details Json
+ traceId String?
+ userId String?
+ user User? @relation(fields:[userId],references:[id],onDelete:SetNull)
+ workspaceId String?
+ workspace Workspace? @relation(fields:[workspaceId],references:[id],onDelete:SetNull)
+ createdAt DateTime @default(now())
+}
