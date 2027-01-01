@@ -10,7 +10,11 @@ const commands = [
 ]
 
 const children = commands.map(({ name, cwd, command, args }) => {
-  const child = spawn(command, args, { cwd, stdio: "inherit", shell: false })
+  const child = spawn(command, args, {
+    cwd,
+    stdio: "inherit",
+    shell: process.platform === "win32"
+  })
   child.on("exit", code => {
     console.log(`[${name}] exited with code ${code}`)
   })
