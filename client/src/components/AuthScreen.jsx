@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, MessageSq
 import { API_BASE_URL } from "../services/api"
 import "../styles/auth-premium.css"
 
+const logoUrl = `${import.meta.env.BASE_URL}logo.png`
+
 const initialReset = ()=>{
  const params = new URLSearchParams(window.location.search)
  return {
@@ -139,7 +141,7 @@ function AuthScreen({onAuthenticated}) {
     <div className="auth-orb auth-orb-one" />
     <div className="auth-orb auth-orb-two" />
     <div className="auth-brand">
-     <span className="auth-brand-mark"><img src="/logo.png" alt="Nexo AI" /></span>
+     <span className="auth-brand-mark"><img src={logoUrl} alt="Nexo AI" /></span>
      <span>NEXO AI</span>
      <span className="auth-brand-pill">WORKSPACE</span>
     </div>
@@ -186,7 +188,7 @@ function AuthScreen({onAuthenticated}) {
    </section>
 
    <main className="auth-main">
-    <button className="auth-mobile-brand" onClick={()=>switchMode("login")} type="button"><img src="/logo.png" alt="" />NEXO AI</button>
+    <button className="auth-mobile-brand" onClick={()=>switchMode("login")} type="button"><img src={logoUrl} alt="" />NEXO AI</button>
     <div className="auth-card">
      {mode !== "login" && (
       <button type="button" className="auth-back" onClick={()=>switchMode(mode === "forgot" || mode === "reset" ? "login" : "login")}>
@@ -196,7 +198,7 @@ function AuthScreen({onAuthenticated}) {
 
      <div className="auth-heading">
       <span className="auth-heading-icon">
-       {mode === "forgot" || mode === "reset" ? <LockKeyhole size={22}/> : mode === "register" ? <User size={22}/> : <img src="/logo.png" alt="" />}
+       {mode === "forgot" || mode === "reset" ? <LockKeyhole size={22}/> : mode === "register" ? <User size={22}/> : <img src={logoUrl} alt="" />}
       </span>
       <h2>{heading}</h2>
       <p>{description}</p>

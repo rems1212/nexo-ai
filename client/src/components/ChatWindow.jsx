@@ -7,6 +7,8 @@ import DesktopControlDrawer from "./DesktopControlDrawer"
 import {apiRequest} from "../services/api"
 import {fetchLocalAudit,startLocalAgentHealthMonitoring,subscribeLocalAgentStatus} from "../services/localAgent"
 
+const logoUrl = `${import.meta.env.BASE_URL}logo.png`
+
 function ChatWindow({
  messages,
  setMessages,
@@ -764,7 +766,7 @@ function ChatWindow({
     {!activePage && messages.length === 0 && (
      <div className="welcome">
       <div className="welcome-kicker"><Sparkles size={14}/> NEXO AI WORKSPACE</div>
-      <div className="welcome-orb"><img src="./logo.png" alt="Nexo AI"/></div>
+      <div className="welcome-orb"><img src={logoUrl} alt="Nexo AI"/></div>
       <h1><span className="typed-greeting">{typedGreeting}</span>{typedQuestion === "" && <span className="typing-caret"/>}<br/><span className="welcome-question">{typedQuestion}</span>{typedQuestion !== "" && <span className="typing-caret"/>}</h1>
       <p>Ask a question, write something great, analyze a file, or explore an idea.</p>
       <div className="quick-grid">

@@ -37,6 +37,7 @@ button{color:inherit}
 
 .app{
  height:100vh;
+ height:100dvh;
  display:flex;
  overflow:hidden;
  background:var(--bg-deep);
@@ -480,6 +481,9 @@ button{color:inherit}
 }
 
 @media(max-width:760px){
+ .app{height:100svh;min-height:100svh}
+ .chat-window{height:100svh;min-height:100svh}
+ .sidebar{height:100svh;min-height:100svh}
  .storage-banner{
   top:8px;
   align-items:flex-start;
@@ -2300,9 +2304,9 @@ button{color:inherit}
  .topbar-actions button{padding:7px 9px;font-size:10px}
  .messages{padding:74px 14px 24px}
  .quick-grid{grid-template-columns:repeat(2,1fr)}
- .welcome{min-height:calc(100vh - 220px)}
+ .welcome{min-height:calc(100svh - 220px)}
  .welcome h1{font-size:30px}
- .input-box{width:calc(100% - 24px);padding-bottom:30px}
+ .input-box{width:calc(100% - 24px);padding-bottom:calc(30px + env(safe-area-inset-bottom))}
  .composer-tools{bottom:2px}
  .composer-tool{max-width:118px}
  .composer-model{max-width:120px}
@@ -2335,7 +2339,7 @@ button{color:inherit}
  .chat-topbar{padding-left:52px}
  .topbar-actions button{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .messages{padding:66px 12px 18px}
- .welcome{min-height:calc(100vh - 190px);padding:18px 4px}
+ .welcome{min-height:calc(100svh - 190px);padding:18px 4px}
  .welcome-kicker{margin-bottom:14px}
  .welcome-orb{width:62px;height:62px;margin-bottom:18px;border-radius:18px}
  .welcome-orb img{width:36px;height:36px}
@@ -2344,7 +2348,7 @@ button{color:inherit}
  .quick-grid{gap:8px}
  .quick-grid button{min-height:104px;padding:12px}
  .quick-grid small{display:none}
- .input-box{width:calc(100% - 16px);gap:7px;padding-bottom:70px}
+ .input-box{width:calc(100% - 16px);gap:7px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
  .input-wrapper{padding:8px 9px;border-radius:16px}
  .icon-btn{width:32px;height:32px}
  .input-box > .send-button{width:42px;height:42px;border-radius:12px}
@@ -2403,6 +2407,10 @@ button{color:inherit}
  .welcome > p{margin:11px 0 18px}
  .quick-grid button{min-height:96px;padding:12px}
  .input-box{padding-top:6px;padding-bottom:38px}
+}
+
+@media(max-width:1050px){
+ .sidebar{width:min(360px,calc(100vw - 48px));min-width:min(360px,calc(100vw - 48px))}
 }
 
 @media(prefers-reduced-motion:reduce){

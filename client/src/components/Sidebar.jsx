@@ -2,6 +2,8 @@ import { useMemo, useState } from "react"
 import { Archive, Code2, Compass, FolderKanban, LayoutGrid, LogOut, MessageSquare, Plus, Search, Trash2 } from "lucide-react"
 import "../components/Sidebar.css"
 
+const logoUrl = `${import.meta.env.BASE_URL}logo.png`
+
 function Sidebar({
  chats,
  newChat,
@@ -25,7 +27,7 @@ function Sidebar({
  return(
   <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
    <div className="sidebar-brand">
-    <span className="sidebar-brand-mark"><img src="./logo.png" alt="Nexo AI logo"/></span>
+    <span className="sidebar-brand-mark"><img src={logoUrl} alt="Nexo AI logo"/></span>
     <div><strong>Nexo AI</strong><small>Personal workspace</small></div>
    </div>
 
