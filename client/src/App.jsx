@@ -16,11 +16,6 @@ function App(){
  const [storageHealth,setStorageHealth]=useState(null)
  const [storageModeNotice,setStorageModeNotice]=useState("")
 
- // 🔹 Auto scroll
- useEffect(() => {
-  window.scrollTo(0, document.body.scrollHeight)
- }, [messages])
-
  // 🔹 Load chats on start
 
 

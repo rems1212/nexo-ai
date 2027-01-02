@@ -24,6 +24,7 @@ function ChatWindow({
 
  const chatRef = useRef(null)
  const controllerRef = useRef(null)
+ const shouldStickToBottomRef = useRef(true)
 
  const [isGenerating,setIsGenerating] = useState(false)
  const [aiThinking,setAiThinking] = useState(false)
@@ -200,10 +201,11 @@ function ChatWindow({
   if(!timeGreeting) return
 
   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  const mobileViewport=window.matchMedia("(max-width:760px)").matches
   const greeting=`${timeGreeting}.`
   const question="What will we create today?"
 
-  if(reducedMotion){
+  if(reducedMotion || mobileViewport){
    setTypedGreeting(greeting)
    setTypedQuestion(question)
    return
@@ -636,11 +638,25 @@ function ChatWindow({
 
  // 🔹 Auto Scroll
  useEffect(()=>{
-  if(chatRef.current){
-   chatRef.current.scrollTop = chatRef.current.scrollHeight
+  const chat=chatRef.current
+  if(!chat) return
+  if(messages.length===0){
+   chat.scrollTop=0
+   shouldStickToBottomRef.current=true
+   return
+  }
+  if(shouldStickToBottomRef.current){
+   chat.scrollTop=chat.scrollHeight
   }
 
  },[messages])
+
+ const handleMessagesScroll=()=>{
+  const chat=chatRef.current
+  if(!chat) return
+  const distanceFromBottom=chat.scrollHeight-chat.scrollTop-chat.clientHeight
+  shouldStickToBottomRef.current=distanceFromBottom<80
+ }
 
  useEffect(()=>{
   const handleStatus=(event)=>{
@@ -709,7 +725,7 @@ function ChatWindow({
     </div>
    </header>
 
-   <div className="messages" ref={chatRef}>
+   <div className="messages" ref={chatRef} onScroll={handleMessagesScroll}>
 
     {activePage && (
      <WorkspacePanel

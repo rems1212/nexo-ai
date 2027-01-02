@@ -100,6 +100,11 @@ function InputBox({ sendMessage, isGenerating, stopGeneration, model, onModelCha
 
  const filteredSlashCommands=slashCommands.filter(command=>`${command.label} ${command.description}`.toLowerCase().includes(slashQuery.toLowerCase()))
 
+ const getFileBadge=(name)=>{
+  const extension=name.includes(".") ? name.split(".").pop() : ""
+  return extension ? extension.toUpperCase().slice(0,4) : "FILE"
+ }
+
  const togglePopup = () =>{
   setShowPopup(!showPopup)
  }
@@ -198,8 +203,8 @@ function InputBox({ sendMessage, isGenerating, stopGeneration, model, onModelCha
       {item.preview ? (
        <img src={item.preview} alt={item.file.name}/>
       ) : (
-       <div className="file-box">
-        <span>{item.file.name}</span>
+       <div className="file-box" title={item.file.name}>
+        <span className="file-type-badge">{getFileBadge(item.file.name)}</span>
        </div>
       )}
 

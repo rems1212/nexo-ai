@@ -481,9 +481,9 @@ button{color:inherit}
 }
 
 @media(max-width:760px){
- .app{height:100svh;min-height:100svh}
- .chat-window{height:100svh;min-height:100svh}
- .sidebar{height:100svh;min-height:100svh}
+ .app{height:100vh;height:100dvh;min-height:100dvh}
+ .chat-window{height:100vh;height:100dvh;min-height:100dvh}
+ .sidebar{height:100vh;height:100dvh;min-height:100dvh}
  .storage-banner{
   top:8px;
   align-items:flex-start;
@@ -586,6 +586,10 @@ button{color:inherit}
  background:rgba(23,34,53,.82);
  color:#d6deea;
  cursor:pointer;
+}
+
+@media(max-width:520px){
+ .toggle-btn{margin-left:0}
 }
 
 .toggle-btn,
@@ -2297,14 +2301,14 @@ button{color:inherit}
 .selection-toolbar button:hover{background:#30385b;color:#fff}
 
 @media(max-width:760px){
- .chat-topbar{height:58px;padding:0 12px 0 58px}
+ .chat-topbar{height:58px;padding:0 12px 0 64px}
  .chat-title strong{font-size:12px}
  .chat-model{display:none}
  .topbar-actions > span{display:none}
  .topbar-actions button{padding:7px 9px;font-size:10px}
  .messages{padding:74px 14px 24px}
  .quick-grid{grid-template-columns:repeat(2,1fr)}
- .welcome{min-height:calc(100svh - 220px)}
+ .welcome{min-height:0}
  .welcome h1{font-size:30px}
  .input-box{width:calc(100% - 24px);padding-bottom:calc(30px + env(safe-area-inset-bottom))}
  .composer-tools{bottom:2px}
@@ -2318,6 +2322,7 @@ button{color:inherit}
   z-index:19;
   inset:0;
   display:block;
+  margin:0;
   border:0;
   background:rgba(2,6,23,.58);
   backdrop-filter:blur(3px);
@@ -2332,33 +2337,67 @@ button{color:inherit}
  .topbar-mobile-more{display:inline-flex!important}
  .topbar-more-menu{display:grid}
  .topbar-actions button{padding:7px 9px;font-size:10px}
+ .topbar-actions{
+  width:max-content!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  gap:6px!important;
+ }
+ .topbar-actions .topbar-new-chat,
+ .topbar-actions .topbar-mobile-more{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center;
+  justify-content:center;
+  margin:0!important;
+  white-space:nowrap;
+ }
 }
 
 @media(max-width:520px){
- .toggle-btn{top:12px;left:10px}
- .chat-topbar{padding-left:52px}
+ .toggle-btn{top:7px;left:8px;width:44px;height:44px}
+ .chat-topbar{padding-left:64px}
  .topbar-actions button{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .topbar-actions{
+  width:max-content!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  gap:6px!important;
+ }
+ .topbar-actions .topbar-new-chat,
+ .topbar-actions .topbar-mobile-more{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  white-space:nowrap;
+ }
  .messages{padding:66px 12px 18px}
- .welcome{min-height:calc(100svh - 190px);padding:18px 4px}
+ .welcome{min-height:0;padding:18px 4px}
  .welcome-kicker{margin-bottom:14px}
  .welcome-orb{width:62px;height:62px;margin-bottom:18px;border-radius:18px}
  .welcome-orb img{width:36px;height:36px}
- .welcome h1{font-size:27px}
+ .welcome h1{font-size:clamp(22px,7vw,27px)}
  .welcome > p{margin:13px 0 22px;font-size:13px}
  .quick-grid{gap:8px}
  .quick-grid button{min-height:104px;padding:12px}
  .quick-grid small{display:none}
- .input-box{width:calc(100% - 16px);gap:7px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
- .input-wrapper{padding:8px 9px;border-radius:16px}
- .icon-btn{width:32px;height:32px}
- .input-box > .send-button{width:42px;height:42px;border-radius:12px}
- .composer-tools{left:8px;bottom:3px;max-height:54px;flex-wrap:wrap;overflow:visible}
+ .input-box{width:calc(100% - 16px);display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:7px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+ .input-wrapper{min-height:46px;padding:5px 7px;border-radius:14px}
+ .icon-btn{width:34px;height:34px;margin:0}
+ .input-box > .send-button{width:40px;height:40px;margin:0;border-radius:11px}
+ .input-wrapper{grid-column:1;grid-row:1}
+ .input-box > .send-button{grid-column:2;grid-row:1}
+ .composer-tools{position:static;grid-column:1/-1;grid-row:2;width:100%;height:34px;max-width:100%;max-height:none;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
  .composer-tools::after{display:none}
- .composer-tool,.composer-model{height:25px;font-size:9px}
- .composer-tools{max-width:calc(100% - 16px)}
- .file-preview-container{max-width:104px}
- .file-preview{width:46px;height:46px}
- .file-box{width:46px;height:46px}
+ .composer-tool,.composer-model{height:32px;font-size:10px}
+ .composer-tools{max-width:100%}
+ .file-preview-container{max-width:104px;height:34px;min-height:34px;gap:6px;padding:0 4px 0 1px;overflow-y:hidden}
+ .file-preview{width:34px;height:34px;border-radius:9px}
+ .file-preview img{border-radius:8px}
+ .file-box{width:34px;height:34px;padding:3px;border-radius:8px;font-size:8px}
+ .file-type-badge{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;font-weight:800;letter-spacing:.04em}
+ .remove-file{top:0;right:0;width:16px;height:16px;margin:0}
  .workspace-panel{padding:20px;margin:10px auto 24px}
  .workspace-actions{grid-template-columns:1fr}
  .artifact-canvas{
@@ -2395,6 +2434,27 @@ button{color:inherit}
  .usage-meters{grid-template-columns:1fr}
  .tool-step > button{grid-template-columns:10px 1fr auto}
  .tool-step > button span:last-child{display:none}
+ .chat-input{font-size:16px}
+ .message{padding:12px 13px;border-radius:13px;font-size:14px;line-height:1.58}
+ .message-row .message{max-width:92%}
+ .message pre{max-width:100%;font-size:12px}
+ .message table{display:block;max-width:100%;overflow-x:auto}
+ .message img{max-width:100%;height:auto}
+ .message-actions{opacity:1}
+ .message-actions button{width:32px;height:32px}
+ .topbar-actions button{min-height:44px}
+}
+
+@media(max-width:520px) and (max-height:680px){
+ .welcome{padding:8px 4px}
+ .welcome-kicker{margin-bottom:8px;font-size:9px}
+ .welcome-orb{width:44px;height:44px;margin-bottom:10px;border-radius:14px}
+ .welcome-orb img{width:26px;height:26px}
+ .welcome h1{font-size:22px}
+ .welcome > p{margin:8px 0 12px;font-size:12px;line-height:1.45}
+ .quick-grid{gap:6px}
+ .quick-grid button{min-height:72px;padding:8px}
+ .quick-grid strong{font-size:10px}
 }
 
 @media(max-height:720px) and (min-width:761px){
