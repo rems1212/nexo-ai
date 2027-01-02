@@ -16,6 +16,30 @@ function App(){
  const [storageHealth,setStorageHealth]=useState(null)
  const [storageModeNotice,setStorageModeNotice]=useState("")
 
+ useEffect(()=>{
+  const viewport=window.visualViewport
+  const updateViewport=()=>{
+   if(window.innerWidth>760 || !viewport){
+    document.documentElement.style.removeProperty("--app-height")
+    document.documentElement.style.removeProperty("--app-offset-top")
+    return
+   }
+   document.documentElement.style.setProperty("--app-height",`${viewport.height}px`)
+   document.documentElement.style.setProperty("--app-offset-top",`${viewport.offsetTop}px`)
+  }
+  updateViewport()
+  viewport?.addEventListener("resize",updateViewport)
+  viewport?.addEventListener("scroll",updateViewport)
+  window.addEventListener("resize",updateViewport)
+  return ()=>{
+   viewport?.removeEventListener("resize",updateViewport)
+   viewport?.removeEventListener("scroll",updateViewport)
+   window.removeEventListener("resize",updateViewport)
+   document.documentElement.style.removeProperty("--app-height")
+   document.documentElement.style.removeProperty("--app-offset-top")
+  }
+ },[])
+
  // 🔹 Load chats on start
 
 

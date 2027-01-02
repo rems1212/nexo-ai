@@ -481,8 +481,15 @@ button{color:inherit}
 }
 
 @media(max-width:760px){
- .app{height:100vh;height:100dvh;min-height:100dvh}
- .chat-window{height:100vh;height:100dvh;min-height:100dvh}
+ .app{
+  position:fixed;
+  top:var(--app-offset-top,0px);
+  left:0;
+  width:100%;
+  height:var(--app-height,100dvh);
+  min-height:0;
+ }
+ .chat-window{height:var(--app-height,100dvh);min-height:0}
  .sidebar{height:100vh;height:100dvh;min-height:100dvh}
  .storage-banner{
   top:8px;
